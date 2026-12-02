@@ -54,12 +54,13 @@ Only from a reviewed and merged state of `depatch`:
 ```shell
 git switch depatch && git pull --ff-only origin depatch
 mvn -B clean verify && mvn -B verify -Dspring.boot.version=4.2.0 -Dspring.cloud.version=2026.0.0
-mvn -B clean install org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy -DskipTests -DaltDeploymentRepository=derelease::<URL of the DE release repository>
+mvn -B clean install org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy -DskipTests -DaltDeploymentRepository=derelease::<URL of the DE Nexus repository uploaded>
 git tag jasypt-spring-boot-parent-4.1.0-DEPATCH1 && git push origin jasypt-spring-boot-parent-4.1.0-DEPATCH1
 ```
 
-The server id `derelease` and its URL are those of the DE Maven `settings.xml`; the exact
-command is recorded on the ticket.
+The target is the DE Nexus repository `uploaded`; DE builds resolve it through the DE Nexus
+group. `derelease` is only the server id whose credentials the DE Maven `settings.xml`
+provides — it does not name the target repository. The exact command is recorded on the ticket.
 
 **Never run `mvn deploy`.** Upstream's POM binds `central-publishing-maven-plugin` (with
 `autoPublish`) in the default build: it takes over the `deploy` phase, ignores
